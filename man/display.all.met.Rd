@@ -9,28 +9,39 @@ display.all.met(
   sequential = FALSE,
   colorblind_only = FALSE,
   direction = 1,
-  override_order = FALSE
+  override_order = FALSE,
+  dark = getOption("MetBrewer.dark", FALSE)
 )
 }
 \arguments{
-\item{n}{Number of requested colors. If n is left blank, default palette is returned.}
+\item{n}{Number of requested colors. If n is left blank, the full palette is shown.}
 
-\item{sequential}{Should palettes displayed all at once, or one at a time. Default is all at once (FALSE).}
+\item{sequential}{Should palettes be displayed all at once, or one at a time. Default is all at once (FALSE).}
 
-\item{colorblind_only}{Should only colorblind friendly palettes be returned? Default is set to FALSE.}
+\item{colorblind_only}{Should only colorblind friendly palettes be shown? Default is set to FALSE. If n is also
+given, only palettes with at least n colors are shown, since interpolated colors are not checked for colorblind-friendliness.}
 
 \item{direction}{Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed}
 
 \item{override_order}{Colors are picked from palette to maximize readability and aesthetics. This means
 that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 colors are selected in sequential order from the full palette instead. Default is FALSE.}
+
+\item{dark}{Draw on a dark background? Defaults to \code{getOption("MetBrewer.dark", FALSE)}.}
+}
+\value{
+The names of the palettes shown, invisibly.
 }
 \description{
-Function for viewing all palettes available in MetBrewer.
+Shows every palette available in MetBrewer, with each palette's name above its colors.
+A dot marks colorblind-friendly palettes.
 }
 \examples{
 # All Palettes
 display.all.met(sequential = FALSE, colorblind_only = FALSE)
+
+# On a dark background
+display.all.met(dark = TRUE)
 
 # All Colorblind Palettes
 display.all.met(sequential = FALSE, colorblind_only = TRUE)

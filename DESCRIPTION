@@ -6,15 +6,14 @@ Author: Blake Robert Mills
 Maintainer: Blake Robert Mills <blakerobertmills@gmail.com>
 Description: Palettes Inspired by Works at the Metropolitan Museum of Art in New York. Currently contains over 50 color schemes and checks for colorblind-friendliness of palettes. Colorblind accessibility checked using the '{colorblindcheck} package by Jakub Nowosad'<https://nowosad.github.io/colorblindcheck/>.
 Imports: 
-    ggplot2,
+    ggplot2 (>= 3.5.0),
     rlang,
-    ggstream,
     cowplot,
-    glue, 
-    lifecycle,
+    grDevices,
     graphics,
-    stats
+    stats,
+    utils
 License: CC0
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.2

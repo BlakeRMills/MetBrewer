@@ -3,16 +3,10 @@
 
 #' Complete list of palettes.
 #'
-#' Use names(MetPalettes) to return all possible palette names. Current choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}.
+#' Use \code{names(MetPalettes)} to return all possible palette names.
 #' Use \code{\link{met.brewer}} to construct palettes.
+#'
+#' @eval palette_names_doc("@format A named list of palettes. Current choices are:")
 #'
 #' @export
 MetPalettes <- list(
@@ -66,7 +60,7 @@ MetPalettes <- list(
   Thomas = list(c("#b24422", "#c44d76", "#4457a5", "#13315f", "#b1a1cc", "#59386c", "#447861", "#7caf5c"), c(3, 2, 8, 6, 1, 4, 7, 5), colorblind=FALSE),
   Tiepolo = list(c("#802417", "#c06636", "#ce9344", "#e8b960", "#646e3b", "#2b5851", "#508ea2", "#17486f"), c(1, 2, 8, 4, 3, 5, 7, 6), colorblind=FALSE),
   Troy = list(c("#421401", "#6c1d0e", "#8b3a2b", "#c27668", "#7ba0b4", "#44728c", "#235070", "#0a2d46"), c(2, 7, 4, 5, 1, 8, 3, 6), colorblind=TRUE),
-  Tsimshian = list(c("#582310", "#aa361d", "#82c45f", "#318f49", "#0cb4bb", "#2673a3", "#473d7d"), c(6, 1, 7, 4, 1, 5, 3), colorblind=FALSE),
+  Tsimshian = list(c("#582310", "#aa361d", "#82c45f", "#318f49", "#0cb4bb", "#2673a3", "#473d7d"), c(6, 2, 7, 4, 1, 5, 3), colorblind=FALSE),
   VanGogh1 = list(c("#2c2d54", "#434475", "#6b6ca3", "#969bc7", "#87bcbd", "#89ab7c", "#6f9954"), c(3, 5, 7, 4, 6, 2, 1), colorblind=FALSE),
   VanGogh2 = list(c("#bd3106", "#d9700e", "#e9a00e", "#eebe04", "#5b7314", "#c3d6ce", "#89a6bb", "#454b87"), c(1, 5, 8, 2, 7, 4, 6, 3), colorblind=FALSE),
   VanGogh3 = list(c("#e7e5cc", "#c2d6a4", "#9cc184", "#669d62", "#3c7c3d", "#1f5b25", "#1e3d14", "#192813"), c(7, 5, 1, 4, 8, 2, 3, 6), colorblind=TRUE),
@@ -82,15 +76,7 @@ MetPalettes <- list(
 #' and the works that inspired them can be found \href{https://github.com/BlakeRMills/MetBrewer}{on Github}.
 #' Use \code{\link{colorblind.friendly.met}} to check whether palettes are colorblind-friendly.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @eval palette_names_doc("@param palette_name Name of palette. Case, spaces and punctuation are ignored, so \\code{\"van gogh 1\"} finds \\code{VanGogh1}. Misspelled names return an error suggesting the closest palettes. Choices are:")
 #' @param n Number of desired colors. If number of requested colors is beyond the scope of the palette,
 #' colors are automatically interpolated. If n is not provided, the length of the palette is used.
 #' @param type Either "continuous" or "discrete". Use continuous if you want to automatically
@@ -126,11 +112,8 @@ met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), dire
 
   `%notin%` <- Negate(`%in%`)
 
+  palette_name <- resolve_met_name(palette_name)
   palette <- MetPalettes[[palette_name]]
-
-  if (is.null(palette)|is.numeric(palette_name)){
-    stop("Palette does not exist.")
-  }
 
   if (missing(n)) {
     n <- length(palette[[1]])
@@ -175,25 +158,70 @@ met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), dire
                 discrete = discrete
   )
   if(return_hex==T){print(out)}
-  structure(out, class = "palette", name = palette_name)
+  structure(out, class = "met_palette", name = palette_name)
 }
 
 # Function for printing palette
 
+#' Print a MetBrewer palette
+#'
+#' Draws the palette with its name above the colors and each color's hex code
+#' underneath. Set \code{options(MetBrewer.dark = TRUE)} to draw on a dark background.
+#'
+#' @param x A palette made by \code{\link{met.brewer}}.
+#' @param ... Not used.
 #' @export
-#' @importFrom grDevices rgb
-#' @importFrom graphics rect par image text
+#' @importFrom graphics par plot.new plot.window points rect strheight strwidth text
+print.met_palette <- function(x, ...) {
+  cols <- as.vector(x)
+  n <- length(cols)
+  name <- attr(x, "name")
+  if(is.null(name)){name <- ""}
+  theme_cols <- met_theme_colors(isTRUE(getOption("MetBrewer.dark", FALSE)))
 
-print.palette <- function(x, ...) {
-  n <- length(x)
-  old <- par(mar = c(0.5, 0.5, 0.5, 0.5))
+  old <- par(bg = theme_cols$bg, mar = c(0.6, 0.8, 0.6, 0.8))
   on.exit(par(old))
+  plot.new()
+  plot.window(xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
 
-  image(1:n, 1, as.matrix(1:n), col = x,
-        ylab = "", xaxt = "n", yaxt = "n", bty = "n")
+  show_hex <- n <= 16
+  m_height <- strheight("M", units = "user", cex = 1, font = 2)
 
-  rect(0, 0.92, n + 1, 1.08, col = rgb(1, 1, 1, 0.8), border = NA)
-  text((n + 1) / 2, 1, labels = attr(x, "name"), cex = 2.5, family = "serif")
+  # Name and colorblind marker above the colors
+  name_cex <- min(1.6, 0.6 / strwidth(name, units = "user", cex = 1, font = 2), 0.08 / m_height)
+  text(0, 0.93, name, adj = c(0, 0.5), font = 2, col = theme_cols$ink, cex = name_cex)
+  if(name %in% colorblind_met_palettes){
+    lab_cex <- name_cex * 0.55
+    text(1, 0.93, "colorblind-friendly", adj = c(1, 0.5), col = theme_cols$sub, cex = lab_cex)
+    lab_w <- strwidth("colorblind-friendly", units = "user", cex = lab_cex)
+    points(1 - lab_w - 0.02, 0.93, pch = 16, col = theme_cols$ink, cex = lab_cex * 1.3)
+  }
+
+  # Colors, with a thin gap between them when there are few enough to tell apart
+  yb <- if(show_hex){0.11}else{0.02}
+  yt <- 0.85
+  w <- 1 / n
+  g <- if(n <= 30){w * 0.04}else{0}
+  rect((seq_len(n) - 1) * w + g / 2, yb, seq_len(n) * w - g / 2, yt, col = cols,
+       border = if(g == 0){cols}else{NA}, lwd = 0.5)
+
+  # Hex codes under each color
+  if(show_hex){
+    hex <- toupper(cols)
+    hex_cex <- min(0.8, (w - g) * 0.9 / max(strwidth(hex, units = "user", cex = 1)),
+                   0.045 / strheight("M", units = "user", cex = 1))
+    text((seq_len(n) - 0.5) * w, 0.05, hex, col = theme_cols$sub, cex = hex_cex)
+  }
+  invisible(x)
+}
+
+# Background, text and line colors shared by the display functions
+met_theme_colors <- function(dark = FALSE){
+  if(dark){
+    list(bg = "#0d0b0f", ink = "#f4eef2", sub = "#8f8790", rule = "#2c272e", grid = "#241f26")
+  }else{
+    list(bg = "white", ink = "#1a1a1a", sub = "#8a8a8a", rule = "#e6e6e6", grid = "#ececec")
+  }
 }
 
 
@@ -201,13 +229,12 @@ print.palette <- function(x, ...) {
 #'
 #' Lists all palettes that are colorblind-friendly in the package.
 #' To be colorblind-friendly, all colors in the palettes must be distinguishable with deuteranopia, protanopia, and tritanopia.
-#' Use \code{\link{met.brewer}}  to construct palettes or \code{\link{colorblind.friendly.met}} to test for colorblind-friendliness.
+#' Built from the \code{colorblind} value of each palette in \code{\link{MetPalettes}}.
+#' Use \code{\link{met.brewer}} to construct palettes or \code{\link{colorblind.friendly.met}} to test for colorblind-friendliness.
 #'
 #'
 #' @export
-colorblind_met_palettes <- c("Archambault", "Cassatt1", "Cassatt2", "Demuth", "Derain", "Egypt", "Greek", "Hiroshige",
-                         "Hokusai2", "Hokusai3", "Ingres", "Isfahan1", "Isfahan2", "Java", "Johnson", "Kandinsky",
-                         "Morgenstern", "OKeeffe1", "OKeeffe2", "Pillement", "Tam", "Troy", "VanGogh3", "Veronese")
+colorblind_met_palettes <- names(Filter(function(x) isTRUE(x$colorblind), MetPalettes))
 
 
 # Names whether a palette is colorblind-friendly
@@ -217,27 +244,14 @@ colorblind_met_palettes <- c("Archambault", "Cassatt1", "Cassatt2", "Demuth", "D
 #' Checks whether a palette is colorblind-friendly. Colorblind-friendliness tested using the 'colorblindcheck' package.
 #' To be colorblind-friendly, all colors in the palettes must be distinguishable with deuteranopia, protanopia, and tritanopia.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @examples
 #' colorblind.friendly.met("Veronese")
 #' @return TRUE/FALSE value whether palette is colorblind-friendly
 #' @export
 colorblind.friendly.met <- function(palette_name){
 
-  `%notin%` <- Negate(`%in%`)
-
-  if (palette_name %notin% names(MetPalettes)) {
-    stop("Palette does not exist.")
-  }
-
+  palette_name <- resolve_met_name(palette_name)
   friendly <- palette_name %in% colorblind_met_palettes
 
   return(friendly)
@@ -251,15 +265,7 @@ colorblind.friendly.met <- function(palette_name){
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param override_order Colors are picked from palette to maximize readability and aesthetics. This means
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
@@ -274,7 +280,6 @@ colorblind.friendly.met <- function(palette_name){
 #' @export
 scale_color_met_d <- function(palette_name, direction = 1, override_order = FALSE, ...){
   discrete_scale(aesthetics = "colour",
-                 scale_name="met_d",
                  palette= function(n) met.brewer(palette_name=palette_name, n = n, direction = direction, override_order = override_order),
                  ...)
 }
@@ -284,15 +289,7 @@ scale_color_met_d <- function(palette_name, direction = 1, override_order = FALS
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param override_order Colors are picked from palette to maximize readability and aesthetics. This means
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
@@ -307,7 +304,6 @@ scale_color_met_d <- function(palette_name, direction = 1, override_order = FALS
 #' @export
 scale_fill_met_d <- function(palette_name, direction = 1, override_order = FALSE, ...){
   discrete_scale(aesthetics = "fill",
-                 scale_name="met_d",
                  palette= function(n) met.brewer(palette_name=palette_name, n = n, direction = direction, override_order = override_order),
                  ...)
 }
@@ -317,15 +313,7 @@ scale_fill_met_d <- function(palette_name, direction = 1, override_order = FALSE
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
 #' @import ggplot2
@@ -353,15 +341,7 @@ scale_color_met_c <- function(palette_name, direction=1, ...){
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
 #' @import ggplot2
@@ -384,15 +364,7 @@ scale_fill_met_c <- function(palette_name, direction=1, ...){
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param override_order Colors are picked from palette to maximize readability and aesthetics. This means
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
@@ -413,15 +385,7 @@ scale_colour_met_d <- scale_color_met_d
 #' Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 #' for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
 #' @import ggplot2
@@ -438,18 +402,25 @@ scale_colour_met_c <- scale_color_met_c
 
 #' View all Available Palettes
 #'
-#' Function for viewing all palettes available in MetBrewer.
+#' Shows every palette available in MetBrewer, with each palette's name above its colors.
+#' A dot marks colorblind-friendly palettes.
 #'
-#' @param n Number of requested colors. If n is left blank, default palette is returned.
-#' @param colorblind_only Should only colorblind friendly palettes be returned? Default is set to FALSE.
-#' @param sequential Should palettes displayed all at once, or one at a time. Default is all at once (FALSE).
+#' @param n Number of requested colors. If n is left blank, the full palette is shown.
+#' @param colorblind_only Should only colorblind friendly palettes be shown? Default is set to FALSE. If n is also
+#' given, only palettes with at least n colors are shown, since interpolated colors are not checked for colorblind-friendliness.
+#' @param sequential Should palettes be displayed all at once, or one at a time. Default is all at once (FALSE).
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param override_order Colors are picked from palette to maximize readability and aesthetics. This means
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
+#' @param dark Draw on a dark background? Defaults to \code{getOption("MetBrewer.dark", FALSE)}.
+#' @return The names of the palettes shown, invisibly.
 #' @examples
 #' # All Palettes
 #' display.all.met(sequential = FALSE, colorblind_only = FALSE)
+#'
+#' # On a dark background
+#' display.all.met(dark = TRUE)
 #'
 #' # All Colorblind Palettes
 #' display.all.met(sequential = FALSE, colorblind_only = TRUE)
@@ -457,164 +428,291 @@ scale_colour_met_c <- scale_color_met_c
 #' # 5 Colors of all Palettes
 #' display.all.met(5, sequential = FALSE, colorblind_only = FALSE)
 #' @export
-#' @importFrom graphics rect par layout polygon
+#' @importFrom graphics par plot.new plot.window points rect segments strheight strwidth text
 
+display.all.met <- function(n, sequential = FALSE, colorblind_only = FALSE, direction = 1,
+                            override_order = FALSE, dark = getOption("MetBrewer.dark", FALSE)){
 
-display.all.met <- function(n, sequential = FALSE, colorblind_only = FALSE, direction = 1, override_order=FALSE){
-  if(colorblind_only){
-    N = length(colorblind_met_palettes)
-    pal_names = colorblind_met_palettes
-  }else{
-    N = length(MetPalettes)
-    pal_names = names(MetPalettes)
+  has_n <- !missing(n)
+  pal_names <- if(colorblind_only){colorblind_met_palettes}else{names(MetPalettes)}
+
+  if(colorblind_only && has_n){
+    pal_names <- Filter(function(x) length(MetPalettes[[x]][[1]]) >= n, pal_names)
   }
 
-  orig_pars <- par()
+  if(length(pal_names) == 0){stop("No palettes matching search criteria exist.")}
 
-  plot_palette = function(name,n){
-    par(mar = c(0.1,0.1,1,0.1))
-    nn <- ifelse(missing(n), length(met.brewer(name)), n)
-    plot(0,type='n',bty='n',xaxt='n',yaxt='n',xlab='',ylab='',
-         ylim = c(0,1),xlim=c(0,nn), main = name)
-    for(j in 1:nn){
-      polygon(x = c(j-1,j-1,j,j),
-              y = c(0,1,1,0),
-              border = NA,
-              col = met.brewer(name, nn, direction= direction,override_order=override_order)[j])
-    }
-  }
+  # Get every palette first, so invalid arguments stop before anything is drawn
+  pal_cols <- lapply(pal_names, function(name){
+    nn <- if(has_n){n}else{length(MetPalettes[[name]][[1]])}
+    as.vector(met.brewer(name, nn, direction = direction, override_order = override_order))
+  })
+  names(pal_cols) <- pal_names
+
+  old_par <- par(no.readonly = TRUE)
+  on.exit(par(old_par))
 
   if(sequential){
-    for(i in 1:N){
-
-      if(missing(n)){
-
-        plot_palette(pal_names[i])
-        if(i < N) cat("Hit 'Enter' for next palette");readline()
-
-      }else{
-
-        plot_palette(pal_names[i],n)
-        if(i < N) cat("Hit 'Enter' for next palette");readline()
-      }
+    for(i in seq_along(pal_cols)){
+      met_palette_grid(pal_cols[i], dark = dark, show_title = FALSE)
+      if(i < length(pal_cols)){cat("Hit 'Enter' for next palette"); readline()}
     }
   }else{
+    met_palette_grid(pal_cols, dark = dark, show_title = TRUE)
+  }
+  invisible(pal_names)
+}
 
-    if(missing(n)){
+# Draws a named list of colors as a grid that reads down each column,
+# with the palette name above its colors
+met_palette_grid <- function(pal_cols, dark = FALSE, show_title = TRUE){
 
-      if(colorblind_only){
+  pal_names <- names(pal_cols)
+  n_pals <- length(pal_cols)
+  theme_cols <- met_theme_colors(dark)
 
-        layout(matrix(1:N,6,4))
-        for(i in 1:N) plot_palette(pal_names[i])
+  n_cols <- if(n_pals > 30){4}else if(n_pals > 12){3}else if(n_pals > 1){2}else{1}
+  rows <- ceiling(n_pals / n_cols)
+  top <- if(show_title){1.2}else{0.2}
+  is_cb <- pal_names %in% colorblind_met_palettes
 
-      }else{
+  par(bg = theme_cols$bg, mar = c(0.5, 0.8, 0.5, 0.8))
+  plot.new()
+  plot.window(xlim = c(0, n_cols), ylim = c(-(rows + if(any(is_cb)){0.5}else{0.1}), top),
+              xaxs = "i", yaxs = "i")
 
-        layout(matrix(1:N,8,7))
-        for(i in 1:N) plot_palette(pal_names[i])
-      }
+  # One shared text size for every palette name, so the rows look even:
+  # the largest size at which the longest name still fits
+  m_height <- strheight("M", units = "user", cex = 1, font = 2)
+  name_cex <- min(0.85,
+                  0.87 / max(strwidth(pal_names, units = "user", cex = 1, font = 2)),
+                  0.20 / m_height)
 
-    } else{
+  if(show_title){
+    title_cex <- min(1.9,
+                     0.94 * n_cols / strwidth("MetBrewer", units = "user", cex = 1, font = 2),
+                     0.5 / m_height)
+    text(n_cols / 2, 0.65, "MetBrewer", font = 2, col = theme_cols$ink, cex = title_cex)
+    segments(seq_len(n_cols) - 0.97, 0.08, seq_len(n_cols) - 0.03, 0.08,
+             col = theme_cols$ink, lwd = 1.2)
+  }
 
-      if(colorblind_only){
+  for(i in seq_len(n_pals)){
+    k <- (i - 1) %/% rows
+    row <- (i - 1) %% rows + 1
+    x0 <- k + 0.03
+    x1 <- k + 0.97
+    y <- -row + 0.5
+    cols <- pal_cols[[i]]
+    nn <- length(cols)
 
-        layout(matrix(1:N,6,4))
-        for(i in 1:N) plot_palette(pal_names[i],n)
+    text(x0, y + 0.31, pal_names[i], adj = c(0, 0.5), font = 2, col = theme_cols$ink, cex = name_cex)
 
-      }else{
+    yb <- y - 0.42
+    yt <- y + 0.1
+    w <- (x1 - 0.07 - x0) / nn
+    g <- if(nn <= 30){w * 0.05}else{0}
+    rect(x0 + (seq_len(nn) - 1) * w + g / 2, yb, x0 + seq_len(nn) * w - g / 2, yt,
+         col = cols, border = NA)
 
-        layout(matrix(1:N,8,7))
-        for(i in 1:N) plot_palette(pal_names[i],n)
-
-      }
-
+    if(is_cb[i]){
+      points(x1 - 0.03, (yb + yt) / 2, pch = 16, cex = 0.9, col = theme_cols$ink)
     }
+    if(row < rows && i < n_pals){
+      segments(x0, y - 0.5, x1, y - 0.5, col = theme_cols$rule, lwd = 0.6)
+    }
+  }
 
-    layout(matrix(1,1,1))
-    par(mar = orig_pars$mar)
-
+  if(any(is_cb)){
+    points(0.045, -(rows + 0.25), pch = 16, cex = 0.9, col = theme_cols$ink)
+    text(0.045 + 0.02 * n_cols, -(rows + 0.25), "colorblind-friendly", adj = c(0, 0.5),
+         cex = max(0.7, name_cex * 0.85), col = theme_cols$sub)
   }
 }
 
 #' View Sample Visualization for Palettes
 #'
-#' Creates four sample visualizations for testing how a palette looks.
+#' Shows a palette on four sample charts: stacked areas, a scatter plot, a line chart
+#' and a continuous gradient. The sample data is the same every time, so palettes can
+#' be compared side by side.
 #'
-#' @param palette_name Name of Palette. Choices are:
-#' \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-#' \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-#' \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-#' \code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-#' \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-#' \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-#' \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-#' \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}
+#' @inheritParams met.brewer
 #' @param n Number of desired colors. If number of requested colors is beyond the scope of the palette,
 #' colors are automatically interpolated. If n is not provided, the length of the palette is used.
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param override_order Colors are picked from palette to maximize readability and aesthetics. This means
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
+#' @param dark Draw on a dark background? Defaults to \code{getOption("MetBrewer.dark", FALSE)}.
+#' @return The combined plot, invisibly.
+#' @examples
+#' test.plots.met("Hiroshige")
+#' test.plots.met("Renoir", dark = TRUE)
 #' @export
-#' @importFrom ggstream geom_stream
 #' @importFrom cowplot ggdraw plot_grid draw_label
-#' @importFrom stats rnorm runif
+#' @importFrom stats rnorm runif spline
 
-test.plots.met <- function(palette_name, n, direction=1, override_order=FALSE){
+test.plots.met <- function(palette_name, n, direction = 1, override_order = FALSE,
+                           dark = getOption("MetBrewer.dark", FALSE)){
 
-  if(missing(n)){
-    n <- length(met.brewer(palette_name))
-  }
+  palette_name <- resolve_met_name(palette_name)
+  full_n <- length(MetPalettes[[palette_name]][[1]])
 
+  if(missing(n)){n <- full_n}
   if(n > 26){
-    stop("Cannot create visualation when requesting more than 26 colors.")
+    stop("Cannot create visualization when requesting more than 26 colors.")
   }
 
-  type <- if(n > length(met.brewer(palette_name))){"continuous"}else{"discrete"}
+  type <- if(n > full_n){"continuous"}else{"discrete"}
+  test_pal <- as.vector(met.brewer(palette_name, n, type, direction, override_order))
+  gradient <- as.vector(met.brewer(palette_name, 100, "continuous", direction))
+  groups <- factor(LETTERS[seq_len(n)], levels = LETTERS[seq_len(n)])
 
-  test_pal <- met.brewer(palette_name, n, type, direction, override_order, return_hex = FALSE)
+  theme_cols <- met_theme_colors(dark)
+  bg  <- theme_cols$bg
+  ink <- theme_cols$ink
+  sub <- theme_cols$sub
 
-  pie_plot <- ggplot() +
-    geom_bar(aes(x=1:n, y=runif(n, 2, 3), fill=letters[1:n]), stat="identity") +
-    coord_polar() +
-    scale_x_continuous(expand = c(0, 0.04)) +
-    scale_fill_manual(values=test_pal) +
-    theme_void() +
+  # Same sample data every time, without changing the user's random seed
+  if(exists(".Random.seed", envir = globalenv(), inherits = FALSE)){
+    old_seed <- get(".Random.seed", envir = globalenv())
+    on.exit(assign(".Random.seed", old_seed, envir = globalenv()), add = TRUE)
+  }else{
+    on.exit(suppressWarnings(rm(".Random.seed", envir = globalenv())), add = TRUE)
+  }
+  set.seed(2026)
+
+  chart_theme <- theme_minimal(base_size = 9) +
     theme(legend.position = "none",
-          plot.background = element_rect(color="white", fill="white"))
+          plot.title = element_text(colour = sub, size = 9, margin = margin(b = 6)),
+          plot.background = element_rect(colour = bg, fill = bg),
+          panel.grid.major = element_line(colour = theme_cols$grid, linewidth = 0.3),
+          panel.grid.minor = element_blank(),
+          axis.text = element_blank(),
+          axis.title = element_blank(),
+          plot.margin = margin(10, 12, 10, 12))
 
-  stream <- data.frame(col=sort(rep(letters[1:n], 10)))
+  # Stacked areas: smooth bumps for each group
+  x <- seq(1, 12, length.out = 120)
+  area <- do.call(rbind, lapply(seq_len(n), function(i){
+    pts <- runif(12, 0.4, 2)
+    data.frame(x = x, y = spline(1:12, pts, n = 120)$y, g = groups[i])
+  }))
+  area$y <- pmax(area$y, 0.05)
+  area_plot <- ggplot(area, aes(.data$x, .data$y, fill = .data$g)) +
+    geom_area(colour = bg, linewidth = 0.25) +
+    scale_fill_manual(values = test_pal) +
+    scale_x_continuous(expand = c(0, 0)) +
+    scale_y_continuous(expand = expansion(c(0, 0.05))) +
+    labs(title = "Stacked areas") +
+    chart_theme
 
-  stream_plot <- ggplot(data = stream) +
-      geom_stream(aes(x=rep(1:10, n), y=runif(10*n, 0, 3), fill=col), extra_span = 0.15) +
-      scale_x_continuous(expand = c(0, 0.04)) +
-      scale_fill_manual(values=test_pal) +
-      theme_void() +
-      theme(legend.position = "none",
-            plot.background = element_rect(color="white", fill="white"))
+  # Scatter: one cluster per group, spread around a circle so each color has its own space
+  angle <- 2 * pi * (seq_len(n) - 1) / n + runif(n, -0.15, 0.15)
+  centers <- data.frame(cx = 5 + 3.6 * cos(angle), cy = 5 + 3.6 * sin(angle))
+  spread <- min(0.9, 6 / n)
+  pts <- do.call(rbind, lapply(seq_len(n), function(i){
+    data.frame(x = rnorm(22, centers$cx[i], spread), y = rnorm(22, centers$cy[i], spread), g = groups[i])
+  }))
+  scatter_plot <- ggplot(pts, aes(.data$x, .data$y, fill = .data$g)) +
+    geom_point(shape = 21, size = 2.4, colour = bg, stroke = 0.35, alpha = 0.95) +
+    scale_fill_manual(values = test_pal) +
+    labs(title = "Scatter") +
+    chart_theme
 
-   violin_plot <- ggplot() +
-      geom_violin(aes(x=sort(rep(1:n, 15)), y=rnorm(15*n, 0, 0.75), fill=sort(rep(letters[1:n], 15))), color="transparent") +
-      scale_x_continuous(expand = c(0, 0.04)) +
-      scale_fill_manual(values=test_pal) +
-      theme_void() +
-      theme(legend.position = "none",
-            plot.background = element_rect(color="white", fill="white"))
+  # Lines: a smooth trend for each group
+  lines <- do.call(rbind, lapply(seq_len(n), function(i){
+    pts <- cumsum(rnorm(10, 0.15, 1)) + i * 0.4
+    data.frame(x = x[x <= 10], y = spline(1:10, pts, n = sum(x <= 10))$y, g = groups[i])
+  }))
+  line_plot <- ggplot(lines, aes(.data$x, .data$y, colour = .data$g)) +
+    geom_line(linewidth = 1, lineend = "round") +
+    scale_colour_manual(values = test_pal) +
+    scale_x_continuous(expand = c(0, 0)) +
+    labs(title = "Lines") +
+    chart_theme
 
-  bars_plot <- ggplot() +
-    geom_bar(aes(x=rep(1:5, n), y=runif(5*n, 0, 5), fill=sort(rep(letters[1:n], 5))), stat="identity", position = "stack") +
-    scale_x_continuous(expand = c(0, 0.04)) +
-    scale_fill_manual(values=test_pal) +
-    theme_void() +
-    theme(legend.position = "none",
-          plot.background = element_rect(color="white", fill="white"))
+  # Continuous: a smooth field drawn with the full palette as a gradient
+  field <- expand.grid(x = seq(0, 1, length.out = 70), y = seq(0, 1, length.out = 50))
+  field$z <- sin(field$x * 5.5) * cos(field$y * 4) + 0.6 * sin((field$x + field$y) * 7) +
+    0.3 * cos(field$x * 11 - field$y * 3)
+  gradient_plot <- ggplot(field, aes(.data$x, .data$y, fill = .data$z)) +
+    geom_raster(interpolate = TRUE) +
+    scale_fill_gradientn(colours = gradient) +
+    scale_x_continuous(expand = c(0, 0)) +
+    scale_y_continuous(expand = c(0, 0)) +
+    labs(title = "Continuous") +
+    chart_theme +
+    theme(panel.grid.major = element_blank())
 
+  # Title row: palette name, plus a colorblind label when it applies. The dot is
+  # drawn as a point because some devices (such as pdf) have no dot character.
+  title <- ggdraw() +
+    theme(plot.background = element_rect(colour = bg, fill = bg)) +
+    draw_label(palette_name, fontface = "bold", colour = ink, size = 18,
+               x = 0.02, hjust = 0)
+  if(palette_name %in% colorblind_met_palettes){
+    title <- title +
+      draw_label("colorblind-friendly", colour = sub, size = 9, x = 0.96, hjust = 1) +
+      annotate("point", x = 0.975, y = 0.5, colour = ink, size = 1.8)
+  }
 
-  title <- ggdraw() + draw_label(palette_name, fontface = "bold", x = 0.5, hjust = 0.5, size=rel(20))
-  grid <- plot_grid(pie_plot, stream_plot, violin_plot, bars_plot,  nrow=2)
-  test_grid <- plot_grid(title, grid, ncol=1, rel_heights = c(0.1, 1))
+  charts <- plot_grid(area_plot, scatter_plot, line_plot, gradient_plot, nrow = 2)
+  test_grid <- plot_grid(title, charts, ncol = 1, rel_heights = c(0.09, 1)) +
+    theme(plot.background = element_rect(colour = bg, fill = bg))
 
   print(test_grid)
+  invisible(test_grid)
 }
 
 
+# Writes the list of palette names into the help pages each time
+# devtools::document() runs, so the lists never need editing by hand.
+palette_names_doc <- function(prefix) {
+  paste(prefix, paste0("\\code{", names(MetPalettes), "}", collapse = ", "))
+}
 
+
+# Palette name matching ----------------------------------------------------
+
+# Turns any spelling of a palette name into one matching key: lowercase, with
+# everything except letters and numbers removed. "VanGogh1", "van gogh 1" and
+# "van_gogh_1" all become "vangogh1".
+met_key <- function(x) {
+  gsub("[^a-z0-9]", "", tolower(x))
+}
+
+# Up to three palette names that look like what the user typed: names that
+# contain it (or are contained in it), or that are a few letters away.
+#' @importFrom utils adist head
+suggest_met_names <- function(key) {
+  if (!nzchar(key)) return(character(0))
+  pal_names <- names(MetPalettes)
+  keys <- met_key(pal_names)
+  contains <- vapply(keys, function(k) grepl(key, k, fixed = TRUE) || grepl(k, key, fixed = TRUE), logical(1))
+  dist <- as.vector(adist(key, keys))
+  close <- dist <= max(2, ceiling(nchar(key) * 0.3))
+  hits <- which(contains | close)
+  hits <- hits[order(dist[hits])]
+  head(pal_names[hits], 3)
+}
+
+# Returns the palette name that `palette_name` refers to, or stops with a
+# message that suggests the closest palettes.
+resolve_met_name <- function(palette_name) {
+  if (!is.character(palette_name) || length(palette_name) != 1 || is.na(palette_name)) {
+    stop("palette_name must be a single palette name, such as \"VanGogh1\". ",
+         "Use names(MetPalettes) to see all palettes.", call. = FALSE)
+  }
+
+  key <- met_key(palette_name)
+  hit <- match(key, met_key(names(MetPalettes)))
+  if (!is.na(hit)) return(names(MetPalettes)[hit])
+
+  msg <- paste0("Palette \"", palette_name, "\" does not exist.")
+  suggestions <- suggest_met_names(key)
+  if (length(suggestions) > 0) {
+    msg <- paste0(msg, " Did you mean ", paste0("\"", suggestions, "\"", collapse = " or "), "?")
+  }
+  stop(msg, "\nUse names(MetPalettes) to see all palettes.", call. = FALSE)
+}

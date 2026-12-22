@@ -13,6 +13,7 @@ colorblind_met_palettes
 \description{
 Lists all palettes that are colorblind-friendly in the package.
 To be colorblind-friendly, all colors in the palettes must be distinguishable with deuteranopia, protanopia, and tritanopia.
-Use \code{\link{met.brewer}}  to construct palettes or \code{\link{colorblind.friendly.met}} to test for colorblind-friendliness.
+Built from the \code{colorblind} value of each palette in \code{\link{MetPalettes}}.
+Use \code{\link{met.brewer}} to construct palettes or \code{\link{colorblind.friendly.met}} to test for colorblind-friendliness.
 }
 \keyword{datasets}

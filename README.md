@@ -363,7 +363,7 @@ Python
 met_brew(name="VanGogh1", n=7, brew_type="discrete")
 
 R
-met.brewer(name="VanGogh1", n=7, type="discrete")
+met.brewer("VanGogh1", n=7, type="discrete")
 ```
 ![Ex1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example%201.png)
 
@@ -457,7 +457,7 @@ for palette_name, palette_dict in COLORBLIND_PALETTES.items():
 [2] Isfahan1, Isfahan2, Morgenstern, OKeeffe1, OKeeffe2, Pillement, Troy, VanGogh3, Veronese
 
 R
-MetBrewer::colorblind_palettes
+MetBrewer::colorblind_met_palettes
 
  [1] "Archambault" "Cassatt1"    "Cassatt2"    "Demuth"      "Derain"      "Egypt"       "Greek"       "Hiroshige"  
  [9] "Hokusai2"    "Hokusai3"    "Ingres"      "Isfahan1"    "Isfahan2"    "Java"        "Johnson"     "Kandinsky"  
@@ -472,6 +472,6 @@ is_colorblind_friendly("Ingres")
 [1] True
 
 R
-MetBrewer::colorblind.friendly("Ingres")
+MetBrewer::colorblind.friendly.met("Ingres")
 [1] TRUE
 ```

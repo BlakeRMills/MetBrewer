@@ -4,18 +4,16 @@
 \alias{test.plots.met}
 \title{View Sample Visualization for Palettes}
 \usage{
-test.plots.met(palette_name, n, direction = 1, override_order = FALSE)
+test.plots.met(
+  palette_name,
+  n,
+  direction = 1,
+  override_order = FALSE,
+  dark = getOption("MetBrewer.dark", FALSE)
+)
 }
 \arguments{
-\item{palette_name}{Name of Palette. Choices are:
-\code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas},
-\code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1},
-\code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2},
-\code{Java}, \code{Johnson},\code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet},
-\code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami},
-\code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro},
-\code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy},
-\code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, and \code{Wissing}}
+\item{palette_name}{Name of palette. Case, spaces and punctuation are ignored, so \code{"van gogh 1"} finds \code{VanGogh1}. Misspelled names return an error suggesting the closest palettes. Choices are: \code{Archambault}, \code{Austria}, \code{Benedictus}, \code{Cassatt1}, \code{Cassatt2}, \code{Cross}, \code{Degas}, \code{Demuth}, \code{Derain}, \code{Egypt}, \code{Gauguin}, \code{Greek}, \code{Hiroshige}, \code{Hokusai1}, \code{Hokusai2}, \code{Hokusai3}, \code{Homer1}, \code{Homer2}, \code{Ingres}, \code{Isfahan1}, \code{Isfahan2}, \code{Java}, \code{Johnson}, \code{Juarez}, \code{Kandinsky}, \code{Klimt}, \code{Lakota}, \code{Manet}, \code{Monet}, \code{Moreau}, \code{Morgenstern}, \code{Nattier}, \code{Navajo}, \code{NewKingdom}, \code{Nizami}, \code{OKeeffe1}, \code{OKeeffe2}, \code{Paquin}, \code{Peru1}, \code{Peru2}, \code{Pillement}, \code{Pissaro}, \code{Redon}, \code{Renoir}, \code{Signac}, \code{Tam}, \code{Tara}, \code{Thomas}, \code{Tiepolo}, \code{Troy}, \code{Tsimshian}, \code{VanGogh1}, \code{VanGogh2}, \code{VanGogh3}, \code{Veronese}, \code{Wissing}}
 
 \item{n}{Number of desired colors. If number of requested colors is beyond the scope of the palette,
 colors are automatically interpolated. If n is not provided, the length of the palette is used.}
@@ -25,7 +23,18 @@ colors are automatically interpolated. If n is not provided, the length of the p
 \item{override_order}{Colors are picked from palette to maximize readability and aesthetics. This means
 that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 colors are selected in sequential order from the full palette instead. Default is FALSE.}
+
+\item{dark}{Draw on a dark background? Defaults to \code{getOption("MetBrewer.dark", FALSE)}.}
+}
+\value{
+The combined plot, invisibly.
 }
 \description{
-Creates four sample visualizations for testing how a palette looks.
+Shows a palette on four sample charts: stacked areas, a scatter plot, a line chart
+and a continuous gradient. The sample data is the same every time, so palettes can
+be compared side by side.
+}
+\examples{
+test.plots.met("Hiroshige")
+test.plots.met("Renoir", dark = TRUE)
 }
