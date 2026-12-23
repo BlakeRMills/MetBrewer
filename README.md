@@ -52,306 +52,306 @@ colors = met_brew(name="VanGogh1", n=123, brew_type="continuous")
 ![AllPals](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/AllPalettes.png)
 
 ### Archambault 
-![Archambault](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Archambault.png)
+![Archambault](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Archambault.jpg)
 - Woman’s Dress and Accessories, 2005, Jodi Archambault, Hunkpapa Lakota (Teton Sioux), [Link](https://www.metmuseum.org/art/collection/search/644324)
 -  Colorblind-Friendly
 ***
 
 ### Austria
-![Austria](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Austria.png)
+![Austria](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Austria.jpg)
 - Adoration of the Magi from Seven Scenes from the Life of Christ, 1390, Artists Unknown, Austrian, [Link](https://www.metmuseum.org/art/collection/search/469959)
 ***
 
 ### Benedictus
-![Benedictus](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Benedictus.png)
+![Benedictus](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Benedictus.jpg)
 - Relais, 1930 : quinze planches donnant quarante-deux motifs décoratifs : enluminure d'art de J. Saudé : préliminaires de Y. Rambosson, 1930, Edouard Bénedictus, French, [Link](https://www.metmuseum.org/art/collection/search/812492)
 ***
 
 ### Cassatt1
-![Cassatt](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Cassatt1.png)
+![Cassatt1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Cassatt1.jpg)
 - The Cup of Tea, 1880-1881, Mary Cassatt, American, [Link](https://www.metmuseum.org/art/collection/search/10388)
 - Colorblind-Friendly
 ***
 
 ### Cassatt2
-![Cassatt2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Cassatt2.png)
+![Cassatt2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Cassatt2.jpg)
 - Lilacs in a Window (Vase de Lilas a la Fenetre), 1880–83, Mary Cassatt, American, [Link](https://www.metmuseum.org/art/collection/search/13758)
 - Colorblind-Friendly
 ***
 
 ### Cross
-![Cross](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Cross.png)
+![Cross](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Cross.jpg)
 - Cap Nègre, 1909, Henri-Edmond Cross, French, [Link](https://www.metmuseum.org/art/collection/search/459734)
 ***
 
 ### Degas
-![Degas](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Degas.png)
+![Degas](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Degas.jpg)
 - The Rehearsal of the Ballet Onstage, 1874, Edgar Degas, French, [Link](https://www.metmuseum.org/art/collection/search/436155)
 ***
 
 ### Demuth
-![Demuth](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Demuth.png)
+![Demuth](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Demuth.jpg)
 - I Saw the Figure 5 in Gold, 1928, Charles Demuth, American, [Link](https://www.metmuseum.org/art/collection/search/488315)
 - Colorblind-Friendly
 ***
 
 ### Derain
-![Derain](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Derain.png)
+![Derain](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Derain.jpg)
 - The Palace of Westminster, 1906–1907, André Derain, French, [Link](https://www.metmuseum.org/art/collection/search/459144)
 - Colorblind-Friendly
 ***
 
 ### Egypt
-![Egypt](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Egypt.png)
+![Egypt](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Egypt.jpg)
 - The King with Isis, Tomb of Haremhab, A.D. 1910–1911; original ca. 1323–1295 B.C., Twentieth Century; original New Kingdom, [Link](https://www.metmuseum.org/art/collection/search/557794?searchField=All&amp;sortBy=Relevance&amp;deptids=10&amp;ao=on&amp;ft=*&amp;offset=0&amp;rpp=80&amp;pos=63)
 - Colorblind-Friendly
 ***
 
 ### Gauguin
-![Gauguin](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Gauguin.png)
+![Gauguin](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Gauguin.jpg)
 - A Farm in Brittany, 1874, Paul Gauguin, French, [Link](https://www.metmuseum.org/art/collection/search/436448)
 ***
 
 ### Greek
-![Greek](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Greek.png)
+![Greek](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Greek.jpg)
 - Terracotta neck-amphora (jar), ca. 550–540 B.C., Greek, [Link](https://www.metmuseum.org/art/collection/search/254199)
 - Colorblind-Friendly
 ***
 
 ### Hiroshige
-![Hiroshige](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Hiroshige.png)
+![Hiroshige](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Hiroshige.jpg)
 - Sailing Boats Returning to Yabase, Lake Biwa, 1835, Utagawa Hiroshige, Japanese, [Link](https://www.metmuseum.org/art/collection/search/36534)
 - Colorblind-Friendly
 ***
 
 ### Hokusai1
-![Hokusai](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Hokusai1.png)
+![Hokusai1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Hokusai1.jpg)
 - Poem by Gon-Chūnagon Sadaie, from the series One Hundred Poems Explained by the Nurse (Hyakunin isshu uba ga etoki), 1760–1849, Katsushika Hokusai, Japanese, [Link](https://www.metmuseum.org/art/collection/search/56157)
 ***
 
 ### Hokusai2
-![Hokusai2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Hokusai2.png)
+![Hokusai2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Hokusai2.jpg)
 - Lake Suwa in Shinano Province (Shinshū Suwako), from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei), 1830-32, Katsushika Hokusai, Japanese, [Link](https://www.metmuseum.org/art/collection/search/56240)
 - Colorblind-Friendly
 ***
 
 ### Hokusai3
-![Hokusai3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Hokusai3.png)
+![Hokusai3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Hokusai3.jpg)
 - Yōrō Waterfall in Mino Province (Mino no Yōrō no taki), from the series A Tour of Waterfalls in Various Provinces (Shokoku taki meguri), 1832, Katsushika Hokusai, Japanese, [Link](https://www.metmuseum.org/art/collection/search/56146)
 - Colorblind-Friendly
 ***
 
 ### Homer1
-![Homer1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Homer1.png)
+![Homer1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Homer1.jpg)
 - The Veteran in a New Field, 1865, Winslow Homer, American, [Link](https://www.metmuseum.org/art/collection/search/11145)
 ***
 
 ### Homer2
-![Homer2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Homer2%20(Update).png)
+![Homer2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Homer2.jpg)
 - Flower Garden and Bungalow, Bermuda, 1899, Winslow Homer, American, [Link](https://www.metmuseum.org/art/collection/search/11121)
 ***
 
 ### Ingres
-![Ingres](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Ingres.png)
+![Ingres](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Ingres.jpg)
 - Joséphine-Éléonore-Marie-Pauline de Galard de Brassac de Béarn (1825–1860), Princesse de Broglie, 1851–53, Jean Auguste Dominique Ingres, French, [Link](https://www.metmuseum.org/art/collection/search/459106)
 - Colorblind-Friendly
 ***
 
 ### Isfahan1
-![Isfahan1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Isfahan1%20(Update).png)
+![Isfahan1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Isfahan1.jpg)
 - Mihrab (Prayer Niche), dated A.H. 755/ A.D. 1354–55,  From Iran, Isfahan, [Link](https://www.metmuseum.org/art/collection/search/449537?searchField=All&amp;sortBy=Relevance&amp;ft=Mihrab&amp;offset=0&amp;rpp=20&amp;pos=1)
 - Colorblind-Friendly
 ***
 
 ### Isfahan2
-![Isfahan2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Isfahan2.png)
+![Isfahan2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Isfahan2.jpg)
 - Garden Gathering, 1640–50, From Iran, Isfahan, [Link](https://www.metmuseum.org/art/collection/search/455082)
 - Colorblind-Friendly
 ***
 
 ### Java
-![Java](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Java.png)
+![Java](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Java.jpg)
 - Skirt, 20th Century, Javanese People, Javanese, [Link](https://www.metmuseum.org/art/collection/search/85689)
 - Colorblind-Friendly
 ***
 
 ### Johnson
-![Johnson](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Johnson.png)
+![Johnson](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Johnson.jpg)
 Jitterbugs V, 1941–42, William Henry Johnson, American, [Link](https://www.metmuseum.org/art/collection/search/491485)
 - Colorblind-Friendly
 ***
 
 ### Juarez
-![Juarez](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Juarez.png)
+![Juarez](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Juarez.jpg)
 - The Entombment of Christ, 1702, Juan Rodríguez Juárez, Mexican, [Link](https://www.metmuseum.org/art/collection/search/631985)
 ***
 
 ### Kandinsky
-![Kandinsky](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Kandinsky.png)
+![Kandinsky](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Kandinsky.jpg)
 Kleine Welten IV (Small Worlds IV), 1922, Vasily Kandinsky, French, born Russia, [Link](https://www.metmuseum.org/art/collection/search/369093?sortBy=Relevance&amp;ft=Vasily+Kandinsky&amp;offset=0&amp;rpp=40&amp;pos=12)
 - Colorblind-Friendly
 ***
 
 ### Klimt
-![Klimt](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Klimt.png)
+![Klimt](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Klimt.jpg)
 - Mäda Primavesi (1903–2000), 1912-13, Gustav Klimt, Austrian, [Link](https://www.metmuseum.org/art/collection/search/436819)
 ***
 
 ### Lakota
-![Lakota](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Lakota.png)
+![Lakota](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Lakota.jpg)
 - Dress, 1870, Lakota/Teton Sioux, Native American, [Link](https://www.metmuseum.org/art/collection/search/751512)
 ***
 
 ### Manet
-![Manet](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Manet.png)
+![Manet](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Manet.jpg)
 - Boating, 1874, Edouard Manet, French, [Link](https://www.metmuseum.org/art/collection/search/436947?searchField=All&amp;sortBy=Relevance&amp;ft=manet&amp;offset=0&amp;rpp=20&amp;pos=8)
 ***
 
 ### Monet
-![Monet](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Monet.png)
+![Monet](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Monet.jpg)
 - Bridge over a Pond of Water Lilies, 1899, Claude Monet, French, [Link](https://www.metmuseum.org/art/collection/search/437127?searchField=All&amp;sortBy=Relevance&amp;ft=Monet&amp;offset=0&amp;rpp=20&amp;pos=4)
 ***
 
 ### Moreau
-![Moreau](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Moreau.png)
+![Moreau](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Moreau.jpg)
 - Oedipus and the Sphinx, 1864, Gustave Moreau, French, [Link](https://www.metmuseum.org/art/collection/search/437153)
 ***
 
 ### Morgenstern
-![Morgenstern](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Morgenstern%20(Update).png)
+![Morgenstern](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Morgenstern.jpg)
 - Jungfrau, Mönch, and Eiger, 1851, Carl Morgenstern, German, [Link](https://www.metmuseum.org/art/collection/search/440360)
 - Colorblind-Friendly
 ***
 
 ### Nattier
-![Nattier](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Nattier.png)
+![Nattier](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Nattier.jpg)
 - Madame Bergeret de Frouville as Diana, 1756, Jean Marc Nattier, French, [Link](Link)
 ***
 
 ### Navajo
-![Navajo](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Navajo.png)
+![Navajo](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Navajo.jpg)
 - Serape, 1865–70, Navajo, [Link](https://www.metmuseum.org/art/collection/search/823657)
 ***
 
 ### NewKingdom
-![NewKingdom](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/NewKingdom.png)
+![NewKingdom](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/NewKingdom.jpg)
 - Blue-Painted Ibex Amphora from Malqata, ca. 1390–1353 B.C., New Kingdom, [Link](https://www.metmuseum.org/art/collection/search/544501)
 ***
 
 ### Nizami
-![Nizami](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Nizami.png)
+![Nizami](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Nizami.jpg)
 - "Laila and Majnun in School", Folio 129 from a Khamsa (Quintet) of Nizami of Ganja, A.H. 931/A.D. 1524–25, Nizami, Made in present-day Afghanistan, Herat, [Link](https://www.metmuseum.org/art/collection/search/446603)
 ***
 
 ### OKeeffe1
-![OKeeffe1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/OKeeffe1.png)
+![OKeeffe1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/OKeeffe1.jpg)
 - From the Faraway, Nearby, 1937, Georgia O'Keeffe, American, [Link](https://www.metmuseum.org/art/collection/search/489064)
 - Colorblind-Friendly
 ***
 
 ### OKeeffe2
-![OKeeffe2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/OKeeffe2.png)
+![OKeeffe2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/OKeeffe2.jpg)
 - Red and Yellow Cliffs, 1940, Georgia O'Keeffe, American, [Link](https://www.metmuseum.org/art/collection/search/484833)
 - Colorblind-Friendly
 ***
 
 ### Paquin
-![Paquin](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Paquin.png)
+![Paquin](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Paquin.jpg)
 - Evening Dress, 1937, House of Paquin by Ana de Pombo, French House, Spanish Designer, [Link](https://www.metmuseum.org/art/collection/search/138291)
 ***
 
 ### Peru1
-![Peru1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Peru1.png)
+![Peru1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Peru1.jpg)
 - Ear Ornament, Winged Runner, A.D. 400–700, Moche, Peruvian, [Link](https://www.metmuseum.org/art/collection/search/309428)
 ***
 
 ### Peru2
-![Peru2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Peru2%20(Update).png)
+![Peru2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Peru2.jpg)
 - Tunic with Confronting Catfish, A.D. 800–850, Nasca-Wari, Peruvian, [Link](https://www.metmuseum.org/art/collection/search/307975)
 ***
 
 ### Pillement
-![Pillement](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Pillement.png)
+![Pillement](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Pillement.jpg)
 - A Shipwreck in a Storm, 1782, Jean Pillement, French, [Link](https://www.metmuseum.org/art/collection/search/437292)
 - Colorblind-Friendly
 ***
 
 ### Pissaro
-![Pissaro](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Pissaro.png)
+![Pissaro](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Pissaro.jpg)
 - Washerwoman, Study, 1880, Camille Pissarro, French, [Link](https://www.metmuseum.org/art/collection/search/437303)
 ***
 
 ### Redon
-![Redon](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Redon.png)
+![Redon](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Redon.jpg)
 - Pandora, 1914, Odilon Redon, French, [Link](https://www.metmuseum.org/art/collection/search/437383)
 ***
 
 ### Renoir
-![Renoir](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Renoir.png)
+![Renoir](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Renoir.jpg)
 - Nini in the Garden (Nini Lopez), 1876, Auguste Renoir, French, [Link](https://www.metmuseum.org/art/collection/search/438010?searchField=All&amp;sortBy=Relevance&amp;ft=Renoir&amp;offset=0&amp;rpp=20&amp;pos=8)
 ***
 
 ### Signac
-![Signac](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Signac.png)
+![Signac](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Signac.jpg)
 - Notre-Dame-de-la-Garde (La Bonne-Mère), Marseilles, 1905-06, Paul Signac, French, [Link](https://www.metmuseum.org/art/collection/search/437672)
 ***
 
 ### Tam
-![Tam](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Tam.png)
+![Tam](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Tam.jpg)
 - Dragon Robe, 1998, Vivienne Tam, American, born China, [Link](https://www.metmuseum.org/art/collection/search/113019)
 - Colorblind-Friendly
 ***
 
 ### Tara
-![Tara](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Tara.png)
+![Tara](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Tara.jpg)
 - Maharana Sarup Singh Inspects a Prize Stallion, 1845–46, Tara, Western India, Rajasthan, Mewar, [Link](https://www.metmuseum.org/art/collection/search/61429)
 ***
 
 ### Thomas
-![Thomas](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Thomas.png)
+![Thomas](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Thomas.jpg)
 - Formes et couleurs: vingt planches en couleurs contenant soixante-sept motifs decoratifs, 1921, Auguste H. Thomas, French, [Link](https://www.metmuseum.org/art/collection/search/591870?searchField=All&amp;sortBy=Relevance&amp;ft=art+deco&amp;offset=0&amp;rpp=20&amp;pos=11)
 ***
 
 ### Tiepolo
-![Tiepolo](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Tiepolo.png)
+![Tiepolo](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Tiepolo.jpg)
 - The Glorification of the Barbaro Family, 1750, Giovanni Battista Tiepolo, Italian, [Link](https://www.metmuseum.org/art/collection/search/437798)
 ***
 
 ### Troy
-![Troy](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Troy.png)
+![Troy](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Troy.jpg)
 - The Declaration of Love, 1724, Jean François de Troy, French, [Link](https://www.metmuseum.org/art/collection/search/438127)
 - Colorblind-Friendly
 ***
 
 ### Tsimshian
-![Tsimshian](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Tsimshian.png)
+![Tsimshian](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Tsimshian.jpg)
 - Headdress frontlet, 1820–40, Tsimshian, Native American (Canadian), [Link](https://www.metmuseum.org/art/collection/search/717587)
 ***
 
 ### VanGogh1
-![VanGogh1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/VanGogh1.png)
+![VanGogh1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/VanGogh1.jpg)
 - Cypresses, 1889, Vincent van Gogh, Dutch, [Link](https://www.metmuseum.org/art/collection/search/437980)
 ***
 
 ### VanGogh2
-![VanGogh2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/VanGogh2.png)
+![VanGogh2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/VanGogh2.jpg)
 - Self-Portrait with a Straw Hat (obverse: The Potato Peeler), 1887, Vincent van Gogh, Dutch, [Link](https://www.metmuseum.org/art/collection/search/436532)
 ***
 
 ### VanGogh3
-![VanGogh3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/VanGogh3%20(Update).png)
+![VanGogh3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/VanGogh3.jpg)
 - First Steps, after Millet, 1890, Vincent van Gogh, Dutch, [Link](https://www.metmuseum.org/art/collection/search/436526)
 - Colorblind-Friendly
 ***
 
 ### Veronese
-![Veronese](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Veronese.png)
+![Veronese](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Veronese.jpg)
 - Mars and Venus United by Love, 1570s, Paolo Veronese, Italian, [Link](https://www.metmuseum.org/art/collection/search/437891)
 - Colorblind-Friendly
 ***
 
 ### Wissing
-![Wissing](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Wissing.png)
+![Wissing](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Palettes/Wissing.jpg)
 - Portrait of a Woman, 1687, Willem Wissing, Dutch, [Link](https://www.metmuseum.org/art/collection/search/437945)
 
 
