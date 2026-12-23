@@ -16,7 +16,13 @@ My Website: [here](https://www.blakerobertmills.com)<br /> Twitter: [here](https
 
 [Functions](#functions)
 
+[Displaying All Palettes](#displaying-all-palettes)
+
+[ggplot2 Examples](#ggplot2-examples)
+
 [Colorblind Checking](#colorblind-friendly-checking)
+
+[Test Plots](#test-plots)
 
 ## Install Package
 ### R
@@ -356,93 +362,181 @@ Kleine Welten IV (Small Worlds IV), 1922, Vasily Kandinsky, French, born Russia,
 
 
 ## Functions
-```r
-You can retrieve palettes using various methods listed below.
+You can retrieve palettes using various methods listed below. In R, printing a palette shows its colors with their hex codes.
 
-Python
+```python
+# Python
 met_brew(name="VanGogh1", n=7, brew_type="discrete")
-
-R
+```
+```r
+# R
 met.brewer("VanGogh1", n=7, type="discrete")
 ```
-![Ex1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example%201.png)
+![Ex1](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex1.png)
 
-```r
-Python
+```python
+# Python
 met_brew(name="Manet", n=5)
-
-R
+```
+```r
+# R
 met.brewer("Manet", 5)
 ```
-![Ex2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example%202.png)
+![Ex2](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex2.png)
 
-
-```r
-Python
+```python
+# Python
 met_brew("Morgenstern")
-
-R
+```
+```r
+# R
 met.brewer("Morgenstern")
 ```
-![Ex3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example%203%20(Update).png)
+![Ex3](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex3.png)
 
-
-```r
-Python
+```python
+# Python
 met_brew("Troy", n=15, brew_type="continuous")
-
-R
+```
+```r
+# R
 met.brewer("Troy", n=15, type="continuous")
 ```
-![Ex4](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example%204.png)
+![Ex4](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex4.png)
 
-```r
-Python
+```python
+# Python
 met_brew("Hokusai1", n=100, brew_type="continuous")
-
-R
+```
+```r
+# R
 met.brewer("Hokusai1", n=100)
 ```
-![Ex5](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Example5.png)
+![Ex5](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex5.png)
 
-### ggplot2 Examples
-
-Here are also some ways you can incorporate this package into {ggplot2}
+In R, palettes can also be drawn on a dark background by setting the `MetBrewer.dark` option. This applies to every display function in the package.
 
 ```r
-ggplot(data=iris, aes(x=Species, y=Petal.Length, fill=Species)) +
-  geom_violin() +
-  scale_fill_manual(values=met.brewer("Greek", 3))
+options(MetBrewer.dark = TRUE)
+met.brewer("Klimt")
 ```
-![Ex6](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/FillExample.png)
+![Ex6](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Ex6.png)
+
+Palette names in R ignore case, spaces and punctuation, so `met.brewer("van gogh 1")` works. If a name is misspelled, the error suggests the closest palettes.
 
 ```r
-ggplot(data=iris, aes(x=Sepal.Length, y=Sepal.Width, color=Species)) +
-  geom_point(size=2) +
-  scale_color_manual(values=met.brewer("Renoir", 3))
+met.brewer("Hiroshoge")
+#> Error: Palette "Hiroshoge" does not exist. Did you mean "Hiroshige"?
+#> Use names(MetPalettes) to see all palettes.
 ```
-![Ex7](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/ColorExample.png)
+
+## Displaying All Palettes
+All palettes can be displayed at once in R using the display.all.met function. This returns all palettes in their entirety if no n is provided.
 
 ```r
-ggplot(data=iris, aes(x=Species, y=Sepal.Width, color=Sepal.Width)) +
-  geom_point(size=3) +
-  scale_color_gradientn(colors=met.brewer("Isfahan1"))
+display.all.met()
 ```
-![Ex8](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/GradientColorExample.png)
+![AllPalettes](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/AllPalettes.png)
+
+You are also able to enter the desired number of colors to view all palettes at the specific level.
 
 ```r
-library(urbnmapr)
-countydata %>%
-  left_join(counties, by = "county_fips") %>%
-  filter(state_name =="Nebraska") %>%
-  ggplot(mapping=aes(long,lat,group = group, fill = horate)) +
-  geom_polygon(color="black",size=.25) +
-  scale_fill_gradientn(colors = met.brewer("Morgenstern")) +
-  coord_fixed() +
-  labs(fill="Homeownership rate") +
-  theme_void()
+display.all.met(5)
 ```
-![Ex9](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/GradientFillExample%20(Update).png)
+![Display5](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/Display5.png)
+
+You are able to only view colorblind-friendly palettes with the colorblind_only parameter.
+
+```r
+display.all.met(colorblind_only = TRUE)
+```
+![DisplayColorblind](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/DisplayColorblind.png)
+
+The direction and override_order parameters in met.brewer can be passed into display.all.met, along with dark.
+
+```r
+display.all.met(n = 4, override_order = TRUE, direction = -1)
+```
+![DisplayReverse](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/DisplayReverse.png)
+
+```r
+display.all.met(dark = TRUE)
+```
+![AllPalettesDark](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/AllPalettesDark.png)
+
+## ggplot2 Examples
+
+Here are also some ways you can incorporate this package into {ggplot2}. The examples below also use {dplyr}, {scales}, and {sf}.
+
+```r
+library(ggplot2)
+library(dplyr)
+
+mpg %>%
+  group_by(class) %>%
+  summarise(hwy = mean(hwy)) %>%
+  mutate(class = reorder(class, -hwy)) %>%
+  ggplot(aes(x = class, y = hwy, fill = class)) +
+  geom_col(width = 0.75) +
+  scale_fill_met_d("Archambault") +
+  labs(x = NULL, y = "Average highway MPG") +
+  theme_minimal() +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
+```
+![BarExample](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/BarExample.png)
+
+```r
+ggplot(diamonds, aes(x = cut, fill = clarity)) +
+  geom_bar(position = "fill", width = 0.8, colour = "white", linewidth = 0.25) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  scale_fill_met_d("Hiroshige") +
+  labs(x = NULL, y = NULL) +
+  theme_minimal() +
+  theme(panel.grid.major.x = element_blank())
+```
+![StackedBarExample](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/StackedBarExample.png)
+
+```r
+midwest %>%
+  arrange(desc(poptotal)) %>%
+  ggplot(aes(x = popdensity, y = percollege, size = poptotal, fill = state)) +
+  geom_point(shape = 21, colour = "white", stroke = 0.3, alpha = 0.9) +
+  scale_x_log10(labels = scales::label_comma()) +
+  scale_size(range = c(1.5, 14), guide = "none") +
+  scale_fill_met_d("Johnson") +
+  guides(fill = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "Population density", y = "College educated (%)", fill = NULL) +
+  theme_minimal()
+```
+![ScatterExample](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/ScatterExample.png)
+
+```r
+air <- data.frame(year = rep(1949:1960, each = 12),
+                  month = factor(rep(month.abb, 12), levels = month.abb),
+                  passengers = as.numeric(AirPassengers))
+
+ggplot(air, aes(x = year, y = month, fill = passengers)) +
+  geom_tile(colour = "white", linewidth = 0.5) +
+  scale_fill_met_c("Tam") +
+  scale_x_continuous(breaks = 1949:1960, expand = c(0, 0)) +
+  scale_y_discrete(limits = rev) +
+  labs(x = NULL, y = NULL, fill = "Passengers\n(thousands)") +
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+```
+![HeatmapExample](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/HeatmapExample.png)
+
+```r
+nc <- sf::st_read(system.file("shape/nc.shp", package = "sf"), quiet = TRUE)
+
+ggplot(nc, aes(fill = BIR79)) +
+  geom_sf(colour = "white", linewidth = 0.25) +
+  scale_fill_met_c("Hokusai3", labels = scales::label_comma(), transform = "log10") +
+  labs(fill = "Births,\n1979-84") +
+  theme_void() +
+  theme(plot.margin = margin(10, 20, 10, 10))
+```
+![MapExample](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/MapExample.png)
 
 
 ## Colorblind Friendly Checking
@@ -475,3 +569,16 @@ R
 MetBrewer::colorblind.friendly.met("Ingres")
 [1] TRUE
 ```
+
+## Test Plots
+In R, you can see how a palette looks on four sample charts (stacked areas, a scatter plot, a line chart, and a continuous gradient) using test.plots.met. The sample data is the same every time, so palettes can be compared side by side.
+
+```r
+test.plots.met("Hiroshige")
+```
+![TestPlots](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/TestPlots.png)
+
+```r
+test.plots.met("Signac", dark = TRUE)
+```
+![TestPlotsDark](https://github.com/BlakeRMills/MetBrewer/blob/main/PaletteImages/Examples/TestPlotsDark.png)
