@@ -1,10 +1,17 @@
 Package: MetBrewer
 Type: Package
 Title: Color Palettes Inspired by Works at the Metropolitan Museum of Art
-Version: 0.3.0
-Author: Blake Robert Mills
-Maintainer: Blake Robert Mills <blakerobertmills@gmail.com>
-Description: Palettes Inspired by Works at the Metropolitan Museum of Art in New York. Currently contains over 50 color schemes and checks for colorblind-friendliness of palettes. Colorblind accessibility checked using the '{colorblindcheck} package by Jakub Nowosad'<https://nowosad.github.io/colorblindcheck/>.
+Version: 0.4.0
+Authors@R: 
+    person(given = c("Blake", "Robert"), family = "Mills",
+           email = "blakerobertmills@gmail.com", role = c("aut", "cre"))
+Description: Palettes inspired by works at the Metropolitan Museum of Art in
+    New York. Currently contains over 50 color schemes and checks for
+    colorblind-friendliness of palettes. Colorblind accessibility checked using
+    the 'colorblindcheck' package by Jakub Nowosad
+    <https://jakubnowosad.com/colorblindcheck/>.
+URL: https://github.com/BlakeRMills/MetBrewer
+BugReports: https://github.com/BlakeRMills/MetBrewer/issues
 Imports: 
     ggplot2 (>= 3.5.0),
     rlang,
@@ -15,5 +22,4 @@ Imports:
     utils
 License: CC0
 Encoding: UTF-8
-LazyData: true
 RoxygenNote: 7.3.2

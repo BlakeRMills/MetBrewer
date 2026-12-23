@@ -6,6 +6,18 @@
 \alias{MetBrewer-package}
 \title{MetBrewer: Color Palettes Inspired by Works at the Metropolitan Museum of Art}
 \description{
-Palettes Inspired by Works at the Metropolitan Museum of Art in New York. Currently contains over 50 color schemes and checks for colorblind-friendliness of palettes. Colorblind accessibility checked using the '{colorblindcheck} package by Jakub Nowosad'\url{https://nowosad.github.io/colorblindcheck/}.
+Palettes inspired by works at the Metropolitan Museum of Art in New York. Currently contains over 50 color schemes and checks for colorblind-friendliness of palettes. Colorblind accessibility checked using the 'colorblindcheck' package by Jakub Nowosad \url{https://jakubnowosad.com/colorblindcheck/}.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/BlakeRMills/MetBrewer}
+  \item Report bugs at \url{https://github.com/BlakeRMills/MetBrewer/issues}
+}
+
+}
+\author{
+\strong{Maintainer}: Blake Robert Mills \email{blakerobertmills@gmail.com}
+
 }
 \keyword{internal}

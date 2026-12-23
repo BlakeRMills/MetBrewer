@@ -10,7 +10,9 @@ met.brewer(
   type = c("discrete", "continuous"),
   direction = c(1, -1),
   override_order = FALSE,
-  return_hex = FALSE
+  return_hex = FALSE,
+  name,
+  override.order
 )
 }
 \arguments{
@@ -29,6 +31,9 @@ that colors are not always selected in sequential order from the full palette. I
 colors are selected in sequential order from the full palette instead. Default is FALSE.}
 
 \item{return_hex}{Default is FALSE. If TRUE, hex codes of colors will be returned in addition to the palette.}
+
+\item{name, override.order}{Deprecated. Old names of \code{palette_name} and \code{override_order}, kept so that
+code written for MetBrewer 0.2.0 still works.}
 }
 \value{
 A vector of colors.

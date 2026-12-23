@@ -17,6 +17,9 @@ colors are selected in sequential order from the full palette instead. Default i
 
 \item{...}{Other arguments passed on to \code{\link[ggplot2]{discrete_scale}}}
 }
+\value{
+A \code{ggplot2} scale that can be added to a plot.
+}
 \description{
 Function for using \code{MetBrewer} colors schemes in \code{ggplot2}. Use \code{\link{scale_color_met_d}} and \code{\link{scale_fill_met_d}}
 for discrete scales and \code{\link{scale_color_met_c}} and \code{\link{scale_fill_met_c}} for continuous scales.

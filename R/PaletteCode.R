@@ -86,6 +86,8 @@ MetPalettes <- list(
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
 #' @param return_hex Default is FALSE. If TRUE, hex codes of colors will be returned in addition to the palette.
+#' @param name,override.order Deprecated. Old names of \code{palette_name} and \code{override_order}, kept so that
+#' code written for MetBrewer 0.2.0 still works.
 #' @return A vector of colors.
 #' @examples
 #' met.brewer("VanGogh1")
@@ -108,9 +110,15 @@ MetPalettes <- list(
 #' scale_color_gradientn(colors=met.brewer("Isfahan1"))
 #' @keywords colors
 #' @export
-met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), direction = c(1, -1), override_order=FALSE, return_hex=FALSE) {
+met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), direction = c(1, -1), override_order=FALSE, return_hex=FALSE,
+                       name, override.order) {
 
   `%notin%` <- Negate(`%in%`)
+
+  # Argument names used before version 0.3.0
+  if (!missing(name) || !missing(override.order)) {
+    return(met_rerun_old_call(met.brewer, sys.call(), parent.frame(), !missing(name), !missing(override.order)))
+  }
 
   palette_name <- resolve_met_name(palette_name)
   palette <- MetPalettes[[palette_name]]
@@ -157,7 +165,7 @@ met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), dire
                 continuous = continuous,
                 discrete = discrete
   )
-  if(return_hex==T){print(out)}
+  if(return_hex==TRUE){print(out)}
   structure(out, class = "met_palette", name = palette_name)
 }
 
@@ -170,6 +178,7 @@ met.brewer <- function(palette_name, n, type = c("discrete", "continuous"), dire
 #'
 #' @param x A palette made by \code{\link{met.brewer}}.
 #' @param ... Not used.
+#' @return The palette, invisibly. Called to draw the palette.
 #' @export
 #' @importFrom graphics par plot.new plot.window points rect strheight strwidth text
 print.met_palette <- function(x, ...) {
@@ -271,6 +280,7 @@ colorblind.friendly.met <- function(palette_name){
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{discrete_scale}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
 #' @examples
 #' library(ggplot2)
@@ -279,6 +289,15 @@ colorblind.friendly.met <- function(palette_name){
 #' scale_color_met_d("Juarez")
 #' @export
 scale_color_met_d <- function(palette_name, direction = 1, override_order = FALSE, ...){
+  # Argument names used before version 0.3.0. When palette_name is also given,
+  # name is the legend title.
+  dot_names <- names(list(...))
+  old_name <- "name" %in% dot_names && (missing(palette_name) || !is.character(palette_name))
+  old_order <- "override.order" %in% dot_names
+  if(old_name || old_order){
+    return(met_rerun_old_call(scale_color_met_d, sys.call(), parent.frame(), old_name, old_order))
+  }
+
   discrete_scale(aesthetics = "colour",
                  palette= function(n) met.brewer(palette_name=palette_name, n = n, direction = direction, override_order = override_order),
                  ...)
@@ -295,6 +314,7 @@ scale_color_met_d <- function(palette_name, direction = 1, override_order = FALS
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{discrete_scale}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
 #' @examples
 #' library(ggplot2)
@@ -303,6 +323,15 @@ scale_color_met_d <- function(palette_name, direction = 1, override_order = FALS
 #' scale_fill_met_d("Lakota")
 #' @export
 scale_fill_met_d <- function(palette_name, direction = 1, override_order = FALSE, ...){
+  # Argument names used before version 0.3.0. When palette_name is also given,
+  # name is the legend title.
+  dot_names <- names(list(...))
+  old_name <- "name" %in% dot_names && (missing(palette_name) || !is.character(palette_name))
+  old_order <- "override.order" %in% dot_names
+  if(old_name || old_order){
+    return(met_rerun_old_call(scale_fill_met_d, sys.call(), parent.frame(), old_name, old_order))
+  }
+
   discrete_scale(aesthetics = "fill",
                  palette= function(n) met.brewer(palette_name=palette_name, n = n, direction = direction, override_order = override_order),
                  ...)
@@ -316,6 +345,7 @@ scale_fill_met_d <- function(palette_name, direction = 1, override_order = FALSE
 #' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
 #' @examples
 #' library(ggplot2)
@@ -324,6 +354,14 @@ scale_fill_met_d <- function(palette_name, direction = 1, override_order = FALSE
 #' scale_color_met_c("Isfahan1", direction=-1)
 #' @export
 scale_color_met_c <- function(palette_name, direction=1, ...){
+  # Argument names used before version 0.3.0. When palette_name is also given,
+  # name is the legend title.
+  dot_names <- names(list(...))
+  old_name <- "name" %in% dot_names && (missing(palette_name) || !is.character(palette_name))
+  old_order <- FALSE
+  if(old_name || old_order){
+    return(met_rerun_old_call(scale_color_met_c, sys.call(), parent.frame(), old_name, old_order))
+  }
 
   `%notin%` <- Negate(`%in%`)
 
@@ -331,7 +369,7 @@ scale_color_met_c <- function(palette_name, direction=1, ...){
     stop("Direction not valid. Please use 1 for standard palette or -1 for reversed palette.")
   }
 
-  scale_color_gradientn(colors=met.brewer(palette_name=palette_name, direction=direction, override_order = F),
+  scale_color_gradientn(colors=met.brewer(palette_name=palette_name, direction=direction, override_order = FALSE),
                         ...)
 }
 
@@ -344,9 +382,23 @@ scale_color_met_c <- function(palette_name, direction=1, ...){
 #' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
+#' @examples
+#' library(ggplot2)
+#' ggplot(data=faithfuld, aes(x=waiting, y=eruptions, fill=density)) +
+#' geom_raster() +
+#' scale_fill_met_c("Hokusai3")
 #' @export
 scale_fill_met_c <- function(palette_name, direction=1, ...){
+  # Argument names used before version 0.3.0. When palette_name is also given,
+  # name is the legend title.
+  dot_names <- names(list(...))
+  old_name <- "name" %in% dot_names && (missing(palette_name) || !is.character(palette_name))
+  old_order <- FALSE
+  if(old_name || old_order){
+    return(met_rerun_old_call(scale_fill_met_c, sys.call(), parent.frame(), old_name, old_order))
+  }
 
   `%notin%` <- Negate(`%in%`)
 
@@ -354,7 +406,7 @@ scale_fill_met_c <- function(palette_name, direction=1, ...){
     stop("Direction not valid. Please use 1 for standard palette or -1 for reversed palette.")
   }
 
-  scale_fill_gradientn(colors=met.brewer(palette_name=palette_name, direction=direction, override_order = F),
+  scale_fill_gradientn(colors=met.brewer(palette_name=palette_name, direction=direction, override_order = FALSE),
                        ...)
 }
 
@@ -370,6 +422,7 @@ scale_fill_met_c <- function(palette_name, direction=1, ...){
 #' that colors are not always selected in sequential order from the full palette. If override_order is set to TRUE,
 #' colors are selected in sequential order from the full palette instead. Default is FALSE.
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{discrete_scale}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
 #' @examples
 #' library(ggplot2)
@@ -388,6 +441,7 @@ scale_colour_met_d <- scale_color_met_d
 #' @inheritParams met.brewer
 #' @param direction Sets order of colors. Default palette is 1. If direction is -1, palette color order is reversed
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{scale_color_gradientn}}
+#' @return A \code{ggplot2} scale that can be added to a plot.
 #' @import ggplot2
 #' @examples
 #' library(ggplot2)

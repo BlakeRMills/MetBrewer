@@ -4,3 +4,6 @@
 ^PaletteImages$
 ^Python$
 ^\.DS_Store$
+^README\.md$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

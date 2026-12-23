@@ -11,6 +11,9 @@
 
 \item{...}{Not used.}
 }
+\value{
+The palette, invisibly. Called to draw the palette.
+}
 \description{
 Draws the palette with its name above the colors and each color's hex code
 underneath. Set \code{options(MetBrewer.dark = TRUE)} to draw on a dark background.

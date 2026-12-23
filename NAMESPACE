@@ -2,9 +2,12 @@
 
 S3method(print,met_palette)
 export(MetPalettes)
+export(colorblind.friendly)
 export(colorblind.friendly.met)
 export(colorblind_met_palettes)
+export(colorblind_palettes)
 export(display.all.met)
+export(display_all)
 export(met.brewer)
 export(scale_color_met_c)
 export(scale_color_met_d)
